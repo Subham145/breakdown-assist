@@ -1,0 +1,54 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Backend Server",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/server.js",
+            "env": {
+                "NODE_ENV": "development",
+                "PORT": "5000",
+                "MONGODB_URI": "mongodb://localhost:27017/breakdown-assist",
+                "JWT_SECRET": "breakdown-assist-jwt-secret-key-2024",
+                "FRONTEND_URL": "http://localhost:8000"
+            },
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "Launch Auth Test Server",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/auth-test-server.js",
+            "env": {
+                "NODE_ENV": "development",
+                "PORT": "5000",
+                "MONGODB_URI": "mongodb://localhost:27017/breakdown-assist",
+                "JWT_SECRET": "breakdown-assist-jwt-secret-key-2024",
+                "FRONTEND_URL": "http://localhost:8000"
+            },
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "Launch Frontend Server",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/node_modules/.bin/http-server",
+            "args": [
+                "-p",
+                "8000",
+                "-o"
+            ],
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        }
+    ]
+}

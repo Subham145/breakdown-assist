@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnClick Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    .btn {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .result {
+      background: #e9ecef;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>OnClick Event Test</h1>
+  <p>This page tests if onclick events are working properly.</p>
+
+  <button class="btn" onclick="testClick()">Test Click</button>
+  <button class="btn" onclick="alert('Direct alert test')">Direct Alert Test</button>
+  <button class="btn" onclick="console.log('Direct console test')">Console Test</button>
+
+  <div id="results"></div>
+
+  <script>
+    function testClick() {
+      console.log('testClick function called');
+      const results = document.getElementById('results');
+      results.innerHTML = '<div class="result">✅ Click event working!</div>';
+    }
+
+    // Test if functions are accessible
+    console.log('Page loaded');
+    console.log('testClick function exists:', typeof testClick);
+
+    // Test onclick attribute
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM loaded');
+      const testBtn = document.querySelector('button[onclick="testClick()"]');
+      if (testBtn) {
+        console.log('Button with onclick found');
+      } else {
+        console.log('Button with onclick not found');
+      }
+    });
+  </script>
+</body>
+
+</html>

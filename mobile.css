@@ -1,0 +1,488 @@
+/* Mobile-specific styles for Breakdown Assist PWA */
+
+/* Standalone app styles */
+.standalone-app {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Mobile navigation improvements */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .navbar .container {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .nav-links li {
+    margin: 1rem 0;
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .mobile-menu-btn.active {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+/* Mobile hero section */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    margin: 1rem 0 2rem 0;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Mobile GPS tracking section */
+@media (max-width: 768px) {
+  .tracking {
+    padding: 2rem 0;
+  }
+
+  .tracking-content {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .map {
+    height: 300px;
+    border-radius: 15px;
+  }
+
+  .map-controls {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0 1rem;
+  }
+
+  .map-controls .btn {
+    flex: 1;
+    max-width: 120px;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .tracking-info {
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+
+  .info-card {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .info-card h3 {
+    font-size: 1rem;
+  }
+
+  .info-card p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile modals */
+@media (max-width: 768px) {
+  .modal {
+    padding: 1rem;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-width: none;
+    margin: 1rem auto;
+    max-height: 90vh;
+    border-radius: 15px;
+  }
+
+  .modal-header {
+    padding: 1rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.8rem;
+    font-size: 16px;
+    /* Prevents zoom on iOS */
+  }
+
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile touch improvements */
+@media (max-width: 768px) {
+  .btn {
+    min-height: 44px;
+    /* iOS minimum touch target */
+    touch-action: manipulation;
+  }
+
+  .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    touch-action: manipulation;
+  }
+
+  .card {
+    touch-action: manipulation;
+  }
+
+  /* Prevent text selection on buttons */
+  .btn,
+  .nav-link,
+  .mobile-menu-btn {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Mobile scroll improvements */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .container {
+    overflow-x: hidden;
+  }
+}
+
+/* Mobile status bar styling */
+@media (max-width: 768px) {
+  .standalone-app .navbar {
+    padding-top: calc(env(safe-area-inset-top) + 0.5rem);
+  }
+
+  .standalone-app .hero {
+    padding-top: calc(env(safe-area-inset-top) + 2rem);
+  }
+}
+
+/* Mobile loading states */
+@media (max-width: 768px) {
+  .loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(96, 165, 250, 0.3);
+    border-top: 3px solid #60a5fa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Mobile notifications */
+@media (max-width: 768px) {
+  .notification {
+    position: fixed;
+    top: env(safe-area-inset-top, 0);
+    left: 1rem;
+    right: 1rem;
+    z-index: 10000;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    max-width: none;
+  }
+
+  .notification.success {
+    background: linear-gradient(135deg, #10b981, #059669);
+  }
+
+  .notification.error {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+  }
+
+  .notification.info {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+  }
+}
+
+/* Mobile floating action button */
+.floating-action-btn {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0) + 1rem);
+  right: 1rem;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(96, 165, 250, 0.4);
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .floating-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .floating-action-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(96, 165, 250, 0.5);
+  }
+}
+
+/* Mobile swipe gestures */
+@media (max-width: 768px) {
+  .swipeable {
+    touch-action: pan-y;
+  }
+
+  .swipeable .swipe-content {
+    transition: transform 0.3s ease;
+  }
+
+  .swipeable.swiped-left .swipe-content {
+    transform: translateX(-100%);
+  }
+
+  .swipeable.swiped-right .swipe-content {
+    transform: translateX(100%);
+  }
+}
+
+/* Mobile haptic feedback */
+@media (max-width: 768px) {
+
+  .btn:active,
+  .nav-link:active,
+  .card:active {
+    transform: scale(0.98);
+  }
+
+  .btn:active {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+  }
+}
+
+/* Mobile keyboard handling */
+@media (max-width: 768px) {
+  .modal.active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+  }
+
+  .modal.active .modal-content {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+/* Mobile performance optimizations */
+@media (max-width: 768px) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card,
+  .btn,
+  .modal-content {
+    will-change: transform;
+  }
+
+  .hero {
+    will-change: auto;
+  }
+}
+
+/* Mobile accessibility */
+@media (max-width: 768px) {
+
+  .btn:focus,
+  .nav-link:focus,
+  .form-control:focus {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+
+  .btn:focus-visible,
+  .nav-link:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+
+/* Mobile dark mode support */
+@media (max-width: 768px) {
+  @media (prefers-color-scheme: dark) {
+    .modal-content {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      background: #334155;
+      color: #e2e8f0;
+      border-color: #475569;
+    }
+
+    .form-control:focus {
+      border-color: #60a5fa;
+    }
+  }
+}
+
+/* Mobile landscape orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .tracking-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .map {
+    height: 250px;
+  }
+}
+
+/* Mobile print styles */
+@media print {
+
+  .navbar,
+  .mobile-menu-btn,
+  .floating-action-btn,
+  .install-btn {
+    display: none !important;
+  }
+
+  .hero,
+  .tracking,
+  .services,
+  .features {
+    break-inside: avoid;
+  }
+}

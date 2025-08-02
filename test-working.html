@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working Modal Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    .test-btn {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .test-btn:hover {
+      background: #0056b3;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 500px;
+      position: relative;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Modal Functionality Test</h1>
+  <p>Click the buttons below to test modal functionality:</p>
+
+  <button class="test-btn" onclick="openTestModal()">Open Test Modal</button>
+  <button class="test-btn" onclick="openLogin()">Test Login Modal</button>
+  <button class="test-btn" onclick="openCustomerRegister()">Test Customer Register</button>
+  <button class="test-btn" onclick="openServiceRequest()">Test Service Request</button>
+
+  <!-- Test Modal -->
+  <div id="testModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Test Modal</h2>
+      <p>This is a test modal to verify functionality.</p>
+      <button onclick="closeModal('testModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login</h2>
+      <p>Login modal test</p>
+      <button onclick="closeModal('loginModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Customer Register Modal -->
+  <div id="customerRegisterModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Customer Registration</h2>
+      <p>Customer registration modal test</p>
+      <button onclick="closeModal('customerRegisterModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Service Request Modal -->
+  <div id="serviceRequestModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Service Request</h2>
+      <p>Service request modal test</p>
+      <button onclick="closeModal('serviceRequestModal')">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Simple modal functions for testing
+    function openTestModal() {
+      console.log('Opening test modal');
+      document.getElementById('testModal').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openLogin() {
+      console.log('Opening login modal');
+      document.getElementById('loginModal').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openCustomerRegister() {
+      console.log('Opening customer register modal');
+      document.getElementById('customerRegisterModal').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openServiceRequest() {
+      console.log('Opening service request modal');
+      document.getElementById('serviceRequestModal').style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      console.log('Closing modal:', modalId);
+      document.getElementById(modalId).style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Initialize modal event listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM loaded, initializing modal listeners');
+
+      const modals = document.querySelectorAll('.modal');
+      const closeButtons = document.querySelectorAll('.close');
+
+      // Close modal when clicking on close button
+      closeButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const modal = button.closest('.modal');
+          if (modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+          }
+        });
+      });
+
+      // Close modal when clicking outside
+      window.addEventListener('click', (e) => {
+        modals.forEach(modal => {
+          if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+          }
+        });
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          modals.forEach(modal => {
+            if (modal.style.display === 'block') {
+              modal.style.display = 'none';
+              document.body.style.overflow = 'auto';
+            }
+          });
+        }
+      });
+
+      console.log('Modal listeners initialized successfully');
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breakdown Assist - Your Vehicle Breakdown Solution</title>
+
+  <!-- PWA Meta Tags -->
+  <meta name="description" content="Your vehicle breakdown assistance platform with GPS tracking and real-time support">
+  <meta name="theme-color" content="#60a5fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Breakdown Assist">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Apple Touch Icons -->
+  <link rel="apple-touch-icon" href="/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180x180.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167x167.png">
+
+  <!-- Splash Screens for iOS -->
+  <link rel="apple-touch-startup-image" href="/splash/apple-splash-2048-2732.png"
+    media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="/splash/apple-splash-1668-2388.png"
+    media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="/splash/apple-splash-1536-2048.png"
+    media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="/splash/apple-splash-1125-2436.png"
+    media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="/splash/apple-splash-750-1334.png"
+    media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="/splash/apple-splash-640-1136.png"
+    media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Google Maps API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places,geometry"></script>
+  <!-- OpenWeatherMap API for weather data -->
+  <script src="https://api.openweathermap.org/data/2.5/weather?appid=YOUR_OPENWEATHER_API_KEY"></script>
+  <!-- Stripe API for payments -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <!-- Twilio for SMS/voice -->
+  <script src="https://sdk.twilio.com/js/client/releases/2.22.0/twilio.min.js"></script>
+  <!-- Socket.io for real-time communication -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-tools"></i>
+        <span>Breakdown Assist</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#tracking" class="nav-link">GPS Tracking</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#login" class="nav-link login-btn"
+            onclick="console.log('Login button clicked'); openLogin();">Login</a></li>
+      </ul>
+      <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Emergency Vehicle <span class="highlight">Breakdown Assistance</span>
+        </h1>
+        <p class="hero-subtitle">
+          Connect with nearby mechanics instantly. Get help when you need it most with our real-time breakdown
+          assistance platform.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="console.log('Get Help Now clicked'); openCustomerRegister();">Get
+            Help Now</button>
+          <button class="btn btn-secondary" onclick="openMechanicRegister()">Join as Mechanic</button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="floating-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>GPS Tracking</h3>
+          <p>Real-time location</p>
+        </div>
+        <div class="floating-card">
+          <i class="fas fa-phone"></i>
+          <h3>24/7 Support</h3>
+          <p>Always available</p>
+        </div>
+        <div class="floating-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Verified Mechanics</h3>
+          <p>Trusted professionals</p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">Why Choose Breakdown Assist?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Instant Response</h3>
+          <p>Get connected to nearby mechanics within minutes. Emergency response when you need it most.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-map-marked-alt"></i>
+          </div>
+          <h3>Real-time Tracking</h3>
+          <p>Track your mechanic's location in real-time. Know exactly when help will arrive.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile App</h3>
+          <p>Easy-to-use mobile app for both customers and mechanics. Available on iOS and Android.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-credit-card"></i>
+          </div>
+          <h3>Secure Payments</h3>
+          <p>Multiple payment options including COD, UPI, cards, and digital wallets.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Verified Mechanics</h3>
+          <p>All mechanics are verified with proper documentation and background checks.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock customer support to help you with any issues or questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-car-battery"></i>
+          </div>
+          <h3>Battery Jump Start</h3>
+          <p>Dead battery? We'll jump start your vehicle and get you back on the road.</p>
+          <span class="service-price">From ₹200</span>
+          <button class="service-request-btn" onclick="openServiceRequest()">Request Service</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-tire"></i>
+          </div>
+          <h3>Flat Tire Service</h3>
+          <p>Flat tire? Our mechanics will change it or repair it on the spot.</p>
+          <span class="service-price">From ₹300</span>
+          <button class="service-request-btn" onclick="openServiceRequest()">Request Service</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-gas-pump"></i>
+          </div>
+          <h3>Fuel Delivery</h3>
+          <p>Run out of fuel? We'll deliver fuel to your location within 30 minutes.</p>
+          <span class="service-price">From ₹150</span>
+          <button class="service-request-btn" onclick="openServiceRequest()">Request Service</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3>Towing Service</h3>
+          <p>Vehicle breakdown? We'll tow your vehicle to the nearest garage.</p>
+          <span class="service-price">From ₹500</span>
+          <button class="service-request-btn" onclick="openServiceRequest()">Request Service</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-wrench"></i>
+          </div>
+          <h3>General Repair</h3>
+          <p>Minor repairs and diagnostics to get your vehicle running again.</p>
+          <span class="service-price">From ₹400</span>
+          <button class="service-request-btn" onclick="openServiceRequest()">Request Service</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-car"></i>
+          </div>
+          <h3>Emergency Breakdown</h3>
+          <p>Any vehicle breakdown? Our mechanics will diagnose and fix the issue.</p>
+          <span class="service-price">From ₹600</span>
+          <button class="service-request-btn" onclick="openServiceRequest()">Request Service</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>About Breakdown Assist</h2>
+          <p>Breakdown Assist is a revolutionary platform that connects vehicle owners with verified mechanics in
+            real-time. Our mission is to provide reliable, fast, and affordable breakdown assistance to ensure you're
+            never stranded on the road.</p>
+          <div class="stats">
+            <div class="stat">
+              <h3>5000+</h3>
+              <p>Happy Customers</p>
+            </div>
+            <div class="stat">
+              <h3>200+</h3>
+              <p>Verified Mechanics</p>
+            </div>
+            <div class="stat">
+              <h3>15min</h3>
+              <p>Average Response</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <div class="image-placeholder">
+            <i class="fas fa-mobile-alt"></i>
+            <p>Mobile App Interface</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GPS Tracking & Maps Section -->
+  <section id="tracking" class="tracking">
+    <div class="container">
+      <div class="section-title">
+        <h2>Real-Time GPS Tracking</h2>
+        <p>Track your vehicle and get instant location updates</p>
+      </div>
+
+      <div class="tracking-content">
+        <div class="map-container">
+          <div id="map" class="map"></div>
+          <div class="map-controls">
+            <button id="getLocation" class="btn btn-primary">
+              <i class="fas fa-location-arrow"></i> Get My Location
+            </button>
+            <button id="trackVehicle" class="btn btn-secondary">
+              <i class="fas fa-car"></i> Track Vehicle
+            </button>
+            <button id="findMechanics" class="btn btn-success">
+              <i class="fas fa-tools"></i> Find Nearby Mechanics
+            </button>
+          </div>
+        </div>
+
+        <div class="tracking-info">
+          <div class="info-card">
+            <h3><i class="fas fa-map-marker-alt"></i> Current Location</h3>
+            <p id="currentLocation">Click "Get My Location" to start</p>
+            <div class="location-details">
+              <span id="latitude">Lat: --</span>
+              <span id="longitude">Lng: --</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3><i class="fas fa-cloud-sun"></i> Weather Info</h3>
+            <p id="weatherInfo">Loading weather data...</p>
+            <div class="weather-details">
+              <span id="temperature">--°C</span>
+              <span id="conditions">--</span>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3><i class="fas fa-clock"></i> ETA & Distance</h3>
+            <p id="etaInfo">Calculating route...</p>
+            <div class="eta-details">
+              <span id="distance">-- km</span>
+              <span id="eta">-- min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-content">
+        <div class="contact-info">
+          <h3>Need Help?</h3>
+          <p>Have questions about our services or need support? We're here to help you 24/7.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>support@breakdownassist.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+91 1800-123-4567</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Mumbai, Maharashtra, India</span>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <input type="text" id="contactName" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="contactEmail" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-tools"></i>
+            <span>Breakdown Assist</span>
+          </div>
+          <p>Your trusted partner for vehicle breakdown assistance. Available 24/7 across India.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Battery Jump Start</a></li>
+            <li><a href="#">Flat Tire Service</a></li>
+            <li><a href="#">Fuel Delivery</a></li>
+            <li><a href="#">Towing Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Download App</h4>
+          <p>Get the Breakdown Assist mobile app for instant help.</p>
+          <div class="app-buttons">
+            <button class="app-btn">
+              <i class="fab fa-google-play"></i>
+              <span>Google Play</span>
+            </button>
+            <button class="app-btn">
+              <i class="fab fa-apple"></i>
+              <span>App Store</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Breakdown Assist. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login to Breakdown Assist</h2>
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="userType">Login as</label>
+          <select id="userType" required>
+            <option value="customer">Customer</option>
+            <option value="mechanic">Mechanic</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p class="auth-link">Don't have an account? <a href="#" onclick="openRegister()">Register here</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Registration Modal -->
+  <div id="customerRegisterModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Customer Registration</h2>
+      <form id="customerRegisterForm" class="auth-form">
+        <div class="form-group">
+          <label for="customerName">Full Name</label>
+          <input type="text" id="customerName" required>
+        </div>
+        <div class="form-group">
+          <label for="customerEmail">Email</label>
+          <input type="email" id="customerEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Phone Number</label>
+          <input type="tel" id="customerPhone" pattern="[0-9]{10}" required>
+        </div>
+        <div class="form-group">
+          <label for="customerPassword">Password</label>
+          <input type="password" id="customerPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="vehicleType">Vehicle Type</label>
+          <select id="vehicleType" required>
+            <option value="">Select Vehicle Type</option>
+            <option value="two-wheeler">Two Wheeler</option>
+            <option value="four-wheeler">Four Wheeler</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="vehicleBrand">Vehicle Brand</label>
+          <input type="text" id="vehicleBrand" required>
+        </div>
+        <div class="form-group">
+          <label for="vehicleModel">Vehicle Model</label>
+          <input type="text" id="vehicleModel" required>
+        </div>
+        <div class="form-group">
+          <label for="registrationNumber">Registration Number</label>
+          <input type="text" id="registrationNumber" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+        <p class="auth-link">Already have an account? <a href="#" onclick="openLogin()">Login here</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mechanic Registration Modal -->
+  <div id="mechanicRegisterModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Mechanic Registration</h2>
+      <form id="mechanicRegisterForm" class="auth-form">
+        <div class="form-group">
+          <label for="mechanicName">Full Name</label>
+          <input type="text" id="mechanicName" required>
+        </div>
+        <div class="form-group">
+          <label for="mechanicEmail">Email</label>
+          <input type="email" id="mechanicEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="mechanicPhone">Phone Number</label>
+          <input type="tel" id="mechanicPhone" pattern="[0-9]{10}" required>
+        </div>
+        <div class="form-group">
+          <label for="mechanicPassword">Password</label>
+          <input type="password" id="mechanicPassword" required>
+        </div>
+        <div class="form-group">
+          <label for="garageName">Garage Name</label>
+          <input type="text" id="garageName" required>
+        </div>
+        <div class="form-group">
+          <label for="experience">Years of Experience</label>
+          <input type="number" id="experience" min="0" required>
+        </div>
+        <div class="form-group">
+          <label for="specialization">Specialization</label>
+          <select id="specialization" multiple required>
+            <option value="two-wheeler">Two Wheeler</option>
+            <option value="four-wheeler">Four Wheeler</option>
+            <option value="electric">Electric Vehicles</option>
+            <option value="diesel">Diesel Engines</option>
+            <option value="petrol">Petrol Engines</option>
+            <option value="general">General Repair</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+        <p class="auth-link">Already have an account? <a href="#" onclick="openLogin()">Login here</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Service Request Modal -->
+  <div id="serviceRequestModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Request Service</h2>
+      <form id="serviceRequestForm" class="auth-form">
+        <div class="form-group">
+          <label for="serviceType">Service Type</label>
+          <select id="serviceType" required>
+            <option value="">Select Service Type</option>
+            <option value="emergency_breakdown">Emergency Breakdown</option>
+            <option value="flat_tire">Flat Tire</option>
+            <option value="battery_jump_start">Battery Jump Start</option>
+            <option value="fuel_delivery">Fuel Delivery</option>
+            <option value="towing_service">Towing Service</option>
+            <option value="general_repair">General Repair</option>
+            <option value="maintenance">Maintenance</option>
+            <option value="diagnostic">Diagnostic</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="serviceDescription">Description</label>
+          <textarea id="serviceDescription" rows="3" placeholder="Describe your issue..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="serviceLocation">Location</label>
+          <input type="text" id="serviceLocation" placeholder="Enter your location" required>
+        </div>
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod" required>
+            <option value="cod">Cash on Delivery</option>
+            <option value="upi">UPI</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="wallet">Digital Wallet</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Request Service</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js?v=8"></script>
+  <script src="api-integrations.js"></script>
+  <script src="debug.js"></script>
+  <script src="debug-console.js"></script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('✅ Service Worker registered successfully:', registration.scope);
+
+            // Check for updates
+            registration.addEventListener('updatefound', () => {
+              const newWorker = registration.installing;
+              newWorker.addEventListener('statechange', () => {
+                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                  showNotification('New version available! Refresh to update.', 'info');
+                }
+              });
+            });
+          })
+          .catch((error) => {
+            console.error('❌ Service Worker registration failed:', error);
+          });
+      });
+    }
+
+    // Handle PWA install prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+
+      // Show install button
+      const installButton = document.createElement('button');
+      installButton.textContent = '📱 Install App';
+      installButton.className = 'install-btn';
+      installButton.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #60a5fa;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        z-index: 10000;
+        box-shadow: 0 4px 12px rgba(96, 165, 250, 0.3);
+        cursor: pointer;
+      `;
+
+      installButton.addEventListener('click', () => {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('✅ User accepted the install prompt');
+          } else {
+            console.log('❌ User dismissed the install prompt');
+          }
+          deferredPrompt = null;
+          installButton.remove();
+        });
+      });
+
+      document.body.appendChild(installButton);
+    });
+
+    // Handle app installed event
+    window.addEventListener('appinstalled', (evt) => {
+      console.log('🎉 App was installed');
+      showNotification('App installed successfully!', 'success');
+    });
+
+    // Check if app is running in standalone mode
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      console.log('📱 App is running in standalone mode');
+      document.body.classList.add('standalone-app');
+    }
+  </script>
+</body>
+
+</html>

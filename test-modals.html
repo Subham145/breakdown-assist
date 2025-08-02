@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal Test - No Scroll Effects</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+      margin: 0;
+    }
+
+    .test-button {
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .test-button:hover {
+      background: #0056b3;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 5px;
+      width: 80%;
+      max-width: 500px;
+      color: #333;
+    }
+
+    .close {
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+
+    .test-info {
+      background: #e9ecef;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 20px 0;
+      border-left: 4px solid #007bff;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Modal Functionality Test</h1>
+  <p>This page tests modal functionality without any scroll effects that might cause Firefox warnings.</p>
+
+  <div class="test-info">
+    <strong>Instructions:</strong>
+    <ul>
+      <li>Click the buttons below to test modal opening</li>
+      <li>Click the X button or outside the modal to close</li>
+      <li>Press Escape key to close modals</li>
+      <li>Check browser console for any errors</li>
+    </ul>
+  </div>
+
+  <button class="test-button" onclick="openLogin()">Test Login Modal</button>
+  <button class="test-button" onclick="openCustomerRegister()">Test Customer Register</button>
+  <button class="test-button" onclick="openMechanicRegister()">Test Mechanic Register</button>
+  <button class="test-button" onclick="openServiceRequest()">Test Service Request</button>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('loginModal')">&times;</span>
+      <h2>Login Modal</h2>
+      <p>This is a test login modal. Functionality should work without scroll effects.</p>
+      <form>
+        <p><label>Email: <input type="email" placeholder="test@example.com"></label></p>
+        <p><label>Password: <input type="password" placeholder="password"></label></p>
+        <button type="submit" class="test-button">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Register Modal -->
+  <div id="customerRegisterModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('customerRegisterModal')">&times;</span>
+      <h2>Customer Register Modal</h2>
+      <p>This is a test customer registration modal.</p>
+      <form>
+        <p><label>Name: <input type="text" placeholder="John Doe"></label></p>
+        <p><label>Email: <input type="email" placeholder="john@example.com"></label></p>
+        <button type="submit" class="test-button">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mechanic Register Modal -->
+  <div id="mechanicRegisterModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('mechanicRegisterModal')">&times;</span>
+      <h2>Mechanic Register Modal</h2>
+      <p>This is a test mechanic registration modal.</p>
+      <form>
+        <p><label>Name: <input type="text" placeholder="Mike Mechanic"></label></p>
+        <p><label>Garage: <input type="text" placeholder="Mike's Garage"></label></p>
+        <button type="submit" class="test-button">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Service Request Modal -->
+  <div id="serviceRequestModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('serviceRequestModal')">&times;</span>
+      <h2>Service Request Modal</h2>
+      <p>This is a test service request modal.</p>
+      <form>
+        <p><label>Service Type: <select>
+              <option>Battery Jump Start</option>
+              <option>Flat Tire</option>
+            </select></label></p>
+        <p><label>Description: <textarea placeholder="Describe your issue..."></textarea></label></p>
+        <button type="submit" class="test-button">Request Service</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    console.log('Modal test page loaded');
+
+    // Modal functions
+    function openLogin() {
+      console.log('openLogin called');
+      document.getElementById('loginModal').style.display = 'block';
+    }
+
+    function openCustomerRegister() {
+      console.log('openCustomerRegister called');
+      document.getElementById('customerRegisterModal').style.display = 'block';
+    }
+
+    function openMechanicRegister() {
+      console.log('openMechanicRegister called');
+      document.getElementById('mechanicRegisterModal').style.display = 'block';
+    }
+
+    function openServiceRequest() {
+      console.log('openServiceRequest called');
+      document.getElementById('serviceRequestModal').style.display = 'block';
+    }
+
+    function closeModal(modalId) {
+      console.log('closeModal called with:', modalId);
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function (event) {
+      const modals = document.querySelectorAll('.modal');
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const modals = document.querySelectorAll('.modal');
+        modals.forEach(modal => {
+          if (modal.style.display === 'block') {
+            modal.style.display = 'none';
+          }
+        });
+      }
+    });
+
+    // Test form submissions
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Form submitted successfully! (This is just a test)');
+        const modal = this.closest('.modal');
+        if (modal) {
+          modal.style.display = 'none';
+        }
+      });
+    });
+
+    console.log('All modal functions loaded successfully');
+  </script>
+</body>
+
+</html>
